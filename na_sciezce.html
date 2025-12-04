@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Gtekst na ścieżce</title>
+  <style>
+html {
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: black;
+
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;														
+  font-size: 27px;
+  font-feature-settings: "kern" 1, "liga" 1, "frac" 1, "lnum" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  visibility: hidden;
+}
+
+.svg-char {
+  width: 500px;
+  height: 500px;
+}
+
+.txt {
+  position: absolute;
+  left: -10000px;
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+
+
+</style>
+  </head>
+    
+  <body>
+  <div class="container">
+	<svg class="svg-char" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<!---	<defs>
+    <filter id="myShadow">
+      <feDropShadow dx="5" dy="5" stdDeviation="3" flood-color="black" flood-opacity="1"/>
+    </filter>
+  </defs>--->
+		<path filter="url(#myShadow)" class="svg-char__path" fill="none" fill-opacity="0.5" d="m260.3541,187.49616c1.6023,1.33525 4.99319,-1.19368 6.64058,-1.50615c-1.85417,-3.03508 5.12981,-17.82145 2.71939,-23.19121c-0.74167,-12.14033 -19.51487,-39.54462 -21.87916,-42.72464c0.90187,-2.13259 11.009,-0.14811 10.70729,0.15782c-4.21771,4.27807 14.23273,28.83012 16.36353,43.03375c3.92623,-0.27362 9.08349,-2.12587 11.37227,0.93387c2.13733,-2.94076 18.62888,-25.41009 19.53045,-44.82585c0.1292,-2.78238 9.07993,-1.02147 7.39619,0.67444c-2.69892,12.08841 -21.73142,46.02868 -23.21831,47.26438c1.73046,10.58376 1.02988,11.30919 12.08293,19.53884c4.97436,-14.70755 15.57321,-27.19211 25.28074,-39.61783c10.96138,-13.95167 18.31783,-27.31725 30.39245,-41.84101c15.89525,-18.44939 36.19525,-35.28373 54.78764,-45.33294c12.93392,-6.99078 34.60452,-12.98381 37.92659,-13.37603c6.15435,-0.75233 11.71981,-0.61878 19.01469,0.74598c10.7638,2.01361 21.27381,3.13818 32.57473,9.81761c10.62615,8.57257 6.95283,19.31658 4.97154,29.38036c-16.36606,22.7254 -33.12846,49.94216 -38.40764,77.7863c-1.77496,10.31013 -4.96635,28.07648 -12.49841,39.23644c-12.10904,17.16625 -26.92872,16.5314 -40.85277,18.85842c8.48422,3.0588 17.68622,13.04638 25.94171,23.0827c12.87815,15.78598 19.15324,31.97465 15.82761,49.59887c-0.70799,3.69664 -12.98702,31.73521 -18.99289,40.53303c-22.79556,33.50041 -53.82985,56.21984 -78.84285,52.53254c-9.00754,-1.32778 -33.85336,-25.14151 -38.32042,-32.16834c-11.08925,-17.44361 -20.1978,-38.48393 -20.57219,-56.85356c-1.37846,-1.7342 -3.06427,-1.86233 -2.32097,-4.18244c-1.38128,5.3128 -5.76749,22.61446 -12.26108,33.55234c-9.38786,15.81307 -17.98141,-7.8251 -21.45982,-26.99469c-1.19245,-6.57128 -0.31728,-7.70893 -1.70806,-11.63829c-6.57636,3.14192 -3.11366,12.25203 -5.69451,19.61131c-2.18806,6.4086 -11.98711,25.98293 -14.69315,30.44534c-8.65006,14.26433 -28.07311,35.84966 -42.15928,41.0291c-13.07365,4.8072 -24.15415,4.13276 -34.66133,-2.65294c-13.55247,-8.75225 -32.65186,-29.07909 -44.40194,-45.60694c-14.87486,-20.45067 -27.87583,-51.17693 -15.50201,-72.82016c7.89786,-13.50416 22.76426,-33.62891 37.29158,-38.57414c-10.25487,-1.58142 -32.94363,-10.09161 -41.38143,-33.72921c-2.70827,-7.49432 -3.71293,-19.14662 -4.40179,-27.48366c-1.12081,-13.76415 -6.10836,-29.57796 -10.24864,-43.13087c-3.3283,-12.39061 -9.2109,-28.25336 -15.36733,-41.80944c-6.4519,-14.22567 -11.74147,-37.74841 -0.51323,-49.3316c3.92223,-4.04684 16.06702,-8.76682 18.60515,-9.10338c8.87226,-1.19293 20.95994,4.2932 29.93306,7.58453c5.87874,2.17424 31.67316,13.77835 38.80666,20.16771c47.02743,42.12173 80.46739,94.59002 102.19243,142.92965z"/>
+	</svg>
+	<p class="txt">. Mikołaj  </p>
+</div>
+
+
+<script src='https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js'></script>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.0.0/gsap.min.js'></script>
+
+<!---
+<script src='https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/SplitText3.min.js'></script>
+<script src='https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/MotionPathPlugin.min.js'></script>
+--->
+
+<script>
+console.clear();
+
+gsap.registerPlugin(MotionPathPlugin);
+gsap.registerPlugin(SplitText);
+
+select = e => document.querySelector(e);
+selectAll = e => document.querySelectorAll(e);
+
+let txt = select('.txt'),
+	tContent = txt.textContent,
+	tl = gsap.timeline(),
+	ntContent = '',
+	chars,
+	mySplitText;
+	
+function duplicateContent() {
+	for (i=0; i< 26; i++) {
+		ntContent = ntContent + tContent;
+	}
+}
+
+function reverseString(str) {
+    return str.split("").reverse().join("");
+}
+
+function initLongText() {
+	txt.textContent = reverseString(ntContent);
+	mySplitText = new SplitText(txt, {type:"chars", charsClass:"char", position: "relative" }); 
+	chars = gsap.utils.toArray(".char");
+	gsap.set(chars, { xPercent: -50, yPercent: -50, transformOrigin: "50% 50%" });
+	gsap.set('.container', { autoAlpha: 1 });
+}
+
+function animateText() {
+	tl.to(chars, {
+		motionPath: {
+			path: ".svg-char__path",
+			align: ".svg-char__path",
+			autoRotate: true,
+			start: 0.37, // reposition starting point to the bottom left
+			end: 1.37
+		},
+		stagger: {
+			each: 0.12,
+			repeat: -1
+		},
+		duration: 25,
+		ease: "none"
+	});
+	// tl.seek(18);
+}
+
+duplicateContent();
+initLongText();
+animateText();
+</script>
+
+  </body>
+  
+</html>
